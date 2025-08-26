@@ -1,0 +1,382 @@
+{
+	"info": {
+		"_postman_id": "becc7a65-eb92-42ba-8eb0-41fb8fdad42b",
+		"name": "patient management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "19687304"
+	},
+	"item": [
+		{
+			"name": "Register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"haniahajain@gmail.com\",\n  \"username\": \"haniha\",\n  \"password\": \"Hanisha@1011\",\n  \"role\": \"patient\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/register/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"register",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update appointments",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTI4MTg2LCJpYXQiOjE3NTYxMjYzODYsImp0aSI6IjhlOTZjMWUzNjM0YzQ3MmQ5ZWY1Yjc0MmExY2FlOGY0IiwidXNlcl9pZCI6IjQifQ.GjLBLsRCTer1bJ28SIqagC3kvOGRLTru5THOxpSEHPc",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"status\": \"completed\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/appointments/1/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"appointments",
+						"1",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Logout",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1NjcyNjU2MCwiaWF0IjoxNzU2MTIxNzYwLCJqdGkiOiJmNjBiMzU4YmE3OWQ0NmQ4OTRhNmRhNWJmOTA5YmQ3ZSIsInVzZXJfaWQiOiIzIn0.dtFSxakH--9V4G3SY4cCIJSpOj88YWo6EKc8DxxXd-4\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/logout/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"logout",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get appointmnets",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTI4MTg2LCJpYXQiOjE3NTYxMjYzODYsImp0aSI6IjhlOTZjMWUzNjM0YzQ3MmQ5ZWY1Yjc0MmExY2FlOGY0IiwidXNlcl9pZCI6IjQifQ.GjLBLsRCTer1bJ28SIqagC3kvOGRLTru5THOxpSEHPc",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/appointments/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"appointments",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Prescriptions",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTI5NDY4LCJpYXQiOjE3NTYxMjc2NjgsImp0aSI6IjA2NjE5NWM5NmYxYjQ1NWJhM2JmNmRjMzJhYTZlODk1IiwidXNlcl9pZCI6IjMifQ.v-S_xxCctewQPtPw5K79gJ4vb5pwalGxkUXdTAnU2Jg",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/prescriptions/?patient=3",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"prescriptions",
+						""
+					],
+					"query": [
+						{
+							"key": "patient",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create appointments",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTI3NjU5LCJpYXQiOjE3NTYxMjU4NTksImp0aSI6IjgzMThjZGU4NDQzNDRlMGRiMWQzZGYyNTkzMWZhZWIyIiwidXNlcl9pZCI6IjMifQ._soUdH56dqL0MKXDZPylUq0zXJ-Zj0YIDKV6w8B1GWE",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"doctor\": 4,\n  \"scheduled_time\": \"2025-08-26T09:30:00Z\",\n  \"duration_minutes\": 30\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/appointments/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"appointments",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create prescriptions",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTI4MTg2LCJpYXQiOjE3NTYxMjYzODYsImp0aSI6IjhlOTZjMWUzNjM0YzQ3MmQ5ZWY1Yjc0MmExY2FlOGY0IiwidXNlcl9pZCI6IjQifQ.GjLBLsRCTer1bJ28SIqagC3kvOGRLTru5THOxpSEHPc",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"appointment\": 1,\n  \"symptoms\": \"Fever, body pain\",\n  \"diagnosis\": \"Viral fever\",\n  \"medicines\": [\n    { \"name\": \"Paracetamol\", \"dosage\": \"500mg\", \"frequency\": \"Twice a day\", \"duration\": \"5 days\" },\n    { \"name\": \"Vitamin C\", \"dosage\": \"1000mg\", \"frequency\": \"Once a day\", \"duration\": \"7 days\" }\n  ]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/prescriptions/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"prescriptions",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Doctor availability",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTI0MDU2LCJpYXQiOjE3NTYxMjIyNTYsImp0aSI6ImVmM2U2NTVhOGI1NTQ5ZDVhYjA0MDg5ZTFjZmZlNjg4IiwidXNlcl9pZCI6IjQifQ.VnLLWKkZRAJuQr9t0r4A032w1wlDEX8jXZoHkwz3iAA",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"date\": \"2025-10-26\",\n  \"start_time\": \"09:00:00\",\n  \"end_time\": \"12:00:00\",\n  \"slot_duration\": 30\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/availability/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"availability",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Refresh token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1NjcyNjU2MCwiaWF0IjoxNzU2MTIxNzYwLCJqdGkiOiJmNjBiMzU4YmE3OWQ0NmQ4OTRhNmRhNWJmOTA5YmQ3ZSIsInVzZXJfaWQiOiIzIn0.dtFSxakH--9V4G3SY4cCIJSpOj88YWo6EKc8DxxXd-4\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/refresh/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"refresh",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"haniahajain@gmail.com\",\n  \"password\": \"Hanisha@1011\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/login/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"login",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "model": "accounts.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$720000$dev$zg7xD3oT9h1cHkS7q1Hc0p7gJc3qz7gZC8U7Xx4b6f4=",
+      "last_login": null,
+      "is_superuser": false,
+      "email": "doc@example.com",
+      "username": "doc",
+      "role": "doctor",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.doctorprofile",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "full_name": "Dr. Strange",
+      "specialization": "General"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$720000$dev$zg7xD3oT9h1cHkS7q1Hc0p7gJc3qz7gZC8U7Xx4b6f4=",
+      "last_login": null,
+      "is_superuser": false,
+      "email": "pat@example.com",
+      "username": "pat",
+      "role": "patient",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.patientprofile",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "full_name": "John Patient",
+      "age": 30
+    }
+  }
+]
